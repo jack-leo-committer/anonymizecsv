@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="AnonymizeCSV logo">
+  <rect width="64" height="64" rx="14" fill="#0f172a"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#1e293b" stroke-width="2"/>
+  <path d="M32 11L49 18V31C49 41.5 41.8 49.4 32 53C22.2 49.4 15 41.5 15 31V18L32 11Z" fill="#0b1220" stroke="#10b981" stroke-width="3" stroke-linejoin="round"/>
+  <line x1="22" y1="26" x2="42" y2="26" stroke="#38bdf8" stroke-width="3" stroke-linecap="round"/>
+  <line x1="22" y1="33" x2="36" y2="33" stroke="#10b981" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="40.5" cy="33" r="2.2" fill="#f59e0b"/>
+  <line x1="22" y1="40" x2="32" y2="40" stroke="#64748b" stroke-width="3" stroke-linecap="round"/>
+</svg>

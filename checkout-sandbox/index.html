@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test Sandbox Checkout | AnonymizeCSV</title>
+  <meta name="description" content="Local development sandbox checkout simulator for verifying signed Waffo Pancake webhooks without real charges.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://anonymizecsv.pages.dev/checkout-sandbox/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:image" content="https://anonymizecsv.pages.dev/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "WebPage", "name": "Sandbox Checkout", "url": "https://anonymizecsv.pages.dev/checkout-sandbox/" }
+  </script>
+</head>
+<body>
+  <main class="container" style="max-width:600px;padding:48px 20px">
+    <div class="card">
+      <span class="tag tag-medium">Local Sandbox Mode · Zero Real Charge</span>
+      <h1 style="margin:12px 0 8px;font-size:1.55rem">Simulated Waffo Pancake Checkout</h1>
+      <p style="color:var(--muted);font-size:0.92rem">Clicking the button below signs a real <strong>RSA-2048 webhook payload</strong> on your local dev server and dispatches it through <code>POST /api/webhooks/waffo</code> to verify signature checking, idempotency, license generation, and entitlement updates.</p>
+
+      <div class="banner banner-info">
+        <div><strong>Reference:</strong> <code id="sbx-ref">—</code></div>
+        <div><strong>Plan:</strong> <code id="sbx-plan">—</code></div>
+      </div>
+
+      <div id="sbx-status" class="banner" hidden></div>
+
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
+        <button type="button" id="btn-sbx-pay" class="btn btn-primary">Complete Test Payment (Signed Webhook)</button>
+        <a href="/pricing/" class="btn">Cancel &amp; Return</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/config.js"></script>
+  <script src="/api-client.js"></script>
+  <script>
+  (function () {
+    var params = new URLSearchParams(window.location.search);
+    var ref = params.get("ref") || "";
+    var plan = params.get("plan") || "pro_monthly";
+    document.getElementById("sbx-ref").textContent = ref || "missing";
+    document.getElementById("sbx-plan").textContent = plan;
+
+    document.getElementById("btn-sbx-pay").addEventListener("click", async function (e) {
+      var btn = e.currentTarget;
+      var st = document.getElementById("sbx-status");
+      btn.disabled = true;
+      st.hidden = false;
+      st.className = "banner banner-info";
+      st.textContent = "Signing RSA-2048 webhook & invoking /api/webhooks/waffo...";
+
+      var res = await window.ACSVApi.request("/api/sandbox/complete", {
+        method: "POST",
+        body: { ref: ref, plan: plan, action: "complete" }
+      });
+      if (res.ok) {
+        st.className = "banner banner-ok";
+        st.textContent = "Webhook verified! License issued: " + res.licenseKey + ". Redirecting...";
+        setTimeout(function () {
+          window.location.href = "/pricing/?checkout=success&ref=" + encodeURIComponent(ref);
+        }, 700);
+      } else {
+        btn.disabled = false;
+        st.className = "banner banner-error";
+        st.textContent = window.ACSVApi.formatErrorMessage(res);
+      }
+    });
+  })();
+  </script>
+</body>
+</html>

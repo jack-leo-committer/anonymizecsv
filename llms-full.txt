@@ -1,0 +1,23 @@
+# AnonymizeCSV — Full Reference Corpus
+
+AnonymizeCSV (https://anonymizecsv.pages.dev/) is a zero-upload, browser-local CSV/TSV/JSON PII anonymization and reversible pseudonymization workbench serving users in the United States, Europe/UK, and Australia.
+
+## Architecture Summary
+- **Local Processing:** RFC 4180 CSV/TSV parsing, JSON parsing, checksum PII detection, deterministic shared-salt pseudonymization, inline free-text scrubbing, SHA-256 hashing, pure-JS ZIP archiving, and longest-token-first AI reply re-identification run inside browser memory.
+- **Optional Cloud Backend:** Only user authentication metadata, user-saved column policy schemas (no raw rows or sample values), zero-PII SHA-256 audit digests, and order/license records touch the API (Cloudflare Pages Functions + KV).
+- **Billing:** Configurable Waffo Pancake Merchant of Record integration supporting Pro Monthly ($15/mo), Pro Annual ($119/yr), and Launch Pro Pass ($29 one-time).
+
+## Regulatory Checklists Assisted
+1. **US HIPAA Safe Harbor (45 CFR § 164.514(b)):** 18 identifier categories, dates generalized to year, ages >89 capped at `90+`, standard ZIP codes truncated to `XXX00`, and the 17 HHS restricted low-population 3-digit prefixes (`036, 059, 063, 102, 203, 556, 692, 790, 821, 823, 830, 831, 878, 879, 884, 890, 893`) mapped to `00000`.
+2. **EU/UK GDPR Article 4(5) & Article 32:** Pseudonymisation keeps a separate mapping key and mitigates risk, while pseudonymised data remains personal data under GDPR. Validates EU IBAN (Mod-97), UK NHS (Mod-11), UK NINO, and EU/UK VAT formats.
+3. **Australia Privacy Act 1988 & OAIC Five Safes:** Validates ATO Tax File Numbers (Mod-11), Australian Business Numbers (Mod-89), and Medicare numbers (Mod-10).
+
+## Deep Links
+- https://anonymizecsv.pages.dev/?preset=chatgpt
+- https://anonymizecsv.pages.dev/?preset=hipaa&demo=hipaa
+- https://anonymizecsv.pages.dev/?preset=gdpr&demo=gdpr
+- https://anonymizecsv.pages.dev/?preset=au-oaic&demo=au
+- https://anonymizecsv.pages.dev/?demo=multifile
+
+## Disclaimer
+AnonymizeCSV assists technical de-identification workflows and does not constitute legal advice. Users remain responsible for reviewing outputs before external disclosure.

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GDPR Art. 4(5) CSV Pseudonymization Tool | AnonymizeCSV</title>
+  <meta name="description" content="Pseudonymize European and UK spreadsheets locally with IBAN Mod-97, UK NHS Mod-11, NINO, and VAT detection while keeping your re-identification key strictly offline.">
+  <link rel="canonical" href="https://anonymizecsv.pages.dev/gdpr-pseudonymize-csv/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:title" content="GDPR Art. 4(5) Spreadsheet Pseudonymization Guide">
+  <meta property="og:url" content="https://anonymizecsv.pages.dev/gdpr-pseudonymize-csv/">
+  <meta property="og:image" content="https://anonymizecsv.pages.dev/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "TechArticle", "headline": "GDPR Art. 4(5) CSV Pseudonymization Guide", "url": "https://anonymizecsv.pages.dev/gdpr-pseudonymize-csv/", "author": { "@type": "Organization", "name": "AnonymizeCSV" } }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span>AnonymizeCSV</span></a>
+      <nav class="site-nav"><a href="/">Workbench</a><a href="/hipaa-safe-harbor-csv/">HIPAA</a><a href="/gdpr-pseudonymize-csv/" class="active">GDPR</a><a href="/australia-deidentify-csv/">AU OAIC</a><a href="/anonymize-data-for-chatgpt/">AI Guide</a><a href="/pricing/">Pricing</a><a href="/account/" class="nav-account-link">Account</a></nav>
+      <div class="header-controls"><span class="badge-local">100% Local · EU/UK GDPR</span></div>
+    </div>
+  </header>
+
+  <main id="main" class="container prose">
+    <span class="eyebrow">Europe &amp; UK · Regulation (EU) 2016/679</span>
+    <h1>GDPR Art. 4(5) Pseudonymization for CSV &amp; Excel Exports</h1>
+    <p>European supervisory authorities treat pasting employee or customer personal data into consumer-grade public AI tools without a Data Processing Agreement (DPA) as a potential unauthorized disclosure (subject to 72-hour breach reporting rules). Separating personal identifiers via <strong>pseudonymization</strong> lowers risk while keeping datasets analytically useful.</p>
+    <p><a class="btn btn-primary" href="/?preset=gdpr&amp;demo=gdpr">Launch Workbench with EU/UK GDPR Demo</a></p>
+
+    <h2>Pseudonymization vs. Anonymization (Crucial Legal Distinction)</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Property</th><th>Pseudonymization (Art. 4(5))</th><th>Anonymization (Recital 26)</th></tr></thead>
+        <tbody>
+          <tr><td>Reversible?</td><td>Yes — using a separately stored Mapping Key</td><td>No — irreversible</td></tr>
+          <tr><td>Still Personal Data under GDPR?</td><td><strong>Yes</strong> (lower-risk safeguard under Art. 32)</td><td>No (outside GDPR scope)</td></tr>
+          <tr><td>Best For</td><td>AI data analysis round-trips &amp; internal cohorts</td><td>Public open-data releases</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Built-In EU &amp; UK Checksum Detectors</h2>
+    <ul>
+      <li><strong>EU IBAN:</strong> Validated mathematically via ISO 13616 Mod-97 checksum (reduces false positives on invoice numbers).</li>
+      <li><strong>UK NHS Number:</strong> 10-digit Mod-11 validation.</li>
+      <li><strong>UK National Insurance Number (NINO):</strong> Official prefix exclusion rules.</li>
+      <li><strong>EU/UK VAT IDs:</strong> Format detection for DE, FR, NL, ES, IT, BE, AT, IE, and GB.</li>
+    </ul>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-grid"><div><strong>AnonymizeCSV</strong></div><div class="footer-links"><a href="/">Workbench</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div></footer>
+</body>
+</html>

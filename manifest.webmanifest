@@ -1,0 +1,16 @@
+{
+  "name": "AnonymizeCSV — Local-First CSV PII Anonymizer",
+  "short_name": "AnonymizeCSV",
+  "description": "Anonymize and pseudonymize CSV, TSV, and JSON files 100% locally in your browser with HIPAA Safe Harbor, GDPR Art. 4(5), and Australia OAIC presets plus reversible AI output restoration.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d14",
+  "theme_color": "#090d14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d14"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#0b1f29"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g opacity="0.16" stroke="#334155" stroke-width="1">
+    <line x1="0" y1="105" x2="1200" y2="105"/>
+    <line x1="0" y1="210" x2="1200" y2="210"/>
+    <line x1="0" y1="315" x2="1200" y2="315"/>
+    <line x1="0" y1="420" x2="1200" y2="420"/>
+    <line x1="0" y1="525" x2="1200" y2="525"/>
+    <line x1="200" y1="0" x2="200" y2="630"/>
+    <line x1="400" y1="0" x2="400" y2="630"/>
+    <line x1="600" y1="0" x2="600" y2="630"/>
+    <line x1="800" y1="0" x2="800" y2="630"/>
+    <line x1="1000" y1="0" x2="1000" y2="630"/>
+  </g>
+  <rect x="68" y="64" width="268" height="44" rx="22" fill="#064e3b" fill-opacity="0.55" stroke="#10b981" stroke-width="1.5"/>
+  <circle cx="94" cy="86" r="6" fill="#10b981"/>
+  <text x="112" y="92" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#a7f3d0">100% LOCAL · 0 BYTES UPLOADED</text>
+
+  <text x="68" y="198" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="68" font-weight="800" fill="#f1f5f9">AnonymizeCSV</text>
+  <text x="68" y="262" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="500" fill="#cbd5e1">Scrub PII Locally. Use ChatGPT Safely.</text>
+  <text x="68" y="306" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="32" font-weight="500" fill="#38bdf8">Re-Identify Replies in Your Browser.</text>
+
+  <rect x="68" y="352" width="166" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="86" y="378" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">US HIPAA 18</text>
+  <rect x="248" y="352" width="184" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="266" y="378" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">EU/UK GDPR 4(5)</text>
+  <rect x="446" y="352" width="162" height="40" rx="8" fill="#1e293b" stroke="#334155"/>
+  <text x="464" y="378" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="18" font-weight="600" fill="#e2e8f0">AU OAIC / TFN</text>
+
+  <rect x="668" y="138" width="464" height="354" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+  <rect x="668" y="138" width="464" height="52" rx="18" fill="#1e293b"/>
+  <rect x="668" y="168" width="464" height="22" fill="#1e293b"/>
+  <circle cx="700" cy="164" r="7" fill="#f43f5e"/>
+  <circle cx="724" cy="164" r="7" fill="#f59e0b"/>
+  <circle cx="748" cy="164" r="7" fill="#10b981"/>
+  <text x="780" y="170" font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#94a3b8">customers_masked.csv</text>
+
+  <text x="696" y="232" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#64748b">PATIENT_NAME</text>
+  <text x="900" y="232" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#64748b">ZIP   AGE</text>
+  <line x1="692" y1="248" x2="1104" y2="248" stroke="#1e293b" stroke-width="2"/>
+
+  <text x="696" y="290" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#38bdf8">PERSON_001</text>
+  <text x="900" y="290" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#10b981">00000 90+</text>
+
+  <text x="696" y="336" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#38bdf8">PERSON_002</text>
+  <text x="900" y="336" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#10b981">94100 42</text>
+
+  <text x="696" y="382" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#38bdf8">PERSON_003</text>
+  <text x="900" y="382" font-family="ui-monospace, Menlo, monospace" font-size="18" fill="#10b981">10000 58</text>
+
+  <rect x="696" y="418" width="408" height="48" rx="10" fill="#064e3b" fill-opacity="0.5" stroke="#10b981" stroke-width="1.5"/>
+  <text x="720" y="449" font-family="ui-monospace, Menlo, monospace" font-size="17" fill="#a7f3d0">✓ 100% checksum-validated · Reversible Key</text>
+
+  <rect x="68" y="498" width="540" height="6" rx="3" fill="url(#accent)"/>
+  <text x="68" y="548" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="22" font-weight="600" fill="#94a3b8">anonymizecsv.pages.dev · Free up to 2,000 rows · No login required</text>
+</svg>

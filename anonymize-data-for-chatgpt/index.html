@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>How to Anonymize Data for ChatGPT &amp; Claude | AnonymizeCSV</title>
+  <meta name="description" content="Learn the reversible AI round-trip workflow: pseudonymize CSV data locally, analyze with ChatGPT or Claude using safe tokens, and restore real names inside your browser.">
+  <link rel="canonical" href="https://anonymizecsv.pages.dev/anonymize-data-for-chatgpt/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <meta property="og:title" content="How to Anonymize CSV Data for ChatGPT &amp; Claude Safely">
+  <meta property="og:url" content="https://anonymizecsv.pages.dev/anonymize-data-for-chatgpt/">
+  <meta property="og:image" content="https://anonymizecsv.pages.dev/og-image.png">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "HowTo", "name": "How to Anonymize Data for ChatGPT", "url": "https://anonymizecsv.pages.dev/anonymize-data-for-chatgpt/" }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span>AnonymizeCSV</span></a>
+      <nav class="site-nav"><a href="/">Workbench</a><a href="/hipaa-safe-harbor-csv/">HIPAA</a><a href="/gdpr-pseudonymize-csv/">GDPR</a><a href="/australia-deidentify-csv/">AU OAIC</a><a href="/anonymize-data-for-chatgpt/" class="active">AI Guide</a><a href="/pricing/">Pricing</a><a href="/account/" class="nav-account-link">Account</a></nav>
+      <div class="header-controls"><span class="badge-local">100% Local · AI Safe</span></div>
+    </div>
+  </header>
+
+  <main id="main" class="container prose">
+    <span class="eyebrow">AI Data Round-Trip Workflow</span>
+    <h1>How to Anonymize CSV Data for ChatGPT &amp; Claude</h1>
+    <p>Deleting names or replacing every email with <code>[REDACTED]</code> destroys analytical utility — the AI can no longer count repeat buyers or flag specific accounts for follow-up. <strong>Consistent pseudonymization</strong> solves both problems: it hides identities while preserving relationships.</p>
+    <ol>
+      <li><strong>Scrub Locally:</strong> Drop your CSV in AnonymizeCSV and keep the <code>ChatGPT / Claude Safe</code> preset selected.</li>
+      <li><strong>Save Your Mapping Key:</strong> Download the private JSON mapping key (never upload it to an LLM).</li>
+      <li><strong>Copy Safe AI Prompt:</strong> Use our built-in button that instructs ChatGPT or Claude to preserve tokens like <code>PERSON_001</code> verbatim.</li>
+      <li><strong>Restore Locally:</strong> Paste the AI reply into Tab 3 (<em>Re-Identify AI Reply</em>) to replace masked tokens with real names in your browser RAM using longest-token-first matching.</li>
+    </ol>
+    <p><a class="btn btn-primary" href="/?preset=chatgpt&amp;demo=multifile">Try the Multi-File Linked AI Demo</a></p>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-grid"><div><strong>AnonymizeCSV</strong></div><div class="footer-links"><a href="/">Workbench</a><a href="/pricing/">Pricing</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a></div></div></footer>
+</body>
+</html>

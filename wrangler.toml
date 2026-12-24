@@ -1,0 +1,13 @@
+name = "anonymizecsv"
+compatibility_date = "2025-12-01"
+pages_build_output_dir = "."
+
+# Bind your Cloudflare KV namespace ID before deploying to production:
+# [[kv_namespaces]]
+# binding = "ANONYMIZECSV_KV"
+# id = "<REPLACE_WITH_KV_NAMESPACE_ID>"
+
+[vars]
+SITE_ORIGIN = "https://anonymizecsv.pages.dev"
+WAFFO_ENV = "test"
+SUPPORT_EMAIL = "jeephan.123.com@gmail.com"

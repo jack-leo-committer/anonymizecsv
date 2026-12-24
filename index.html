@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anonymize CSV Locally for AI &amp; HIPAA/GDPR | AnonymizeCSV</title>
+  <meta name="description" content="Scrub PII from CSV, TSV, and JSON files 100% locally in your browser. HIPAA Safe Harbor, GDPR Art. 4(5), and AU OAIC presets plus reversible AI response re-identification.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+  <link rel="canonical" href="https://anonymizecsv.pages.dev/">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="sitemap" type="application/xml" href="/sitemap.xml">
+  <link rel="alternate" type="text/plain" title="LLMs.txt" href="/llms.txt">
+  <meta name="theme-color" content="#090d14">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:site_name" content="AnonymizeCSV">
+  <meta property="og:title" content="Anonymize CSV Locally for AI, HIPAA, GDPR &amp; OAIC">
+  <meta property="og:description" content="Zero-upload browser workbench to detect, pseudonymize, and restore PII tokens from ChatGPT or Claude replies. Free up to 2,000 rows.">
+  <meta property="og:url" content="https://anonymizecsv.pages.dev/">
+  <meta property="og:image" content="https://anonymizecsv.pages.dev/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Anonymize CSV Locally for AI &amp; Compliance">
+  <meta name="twitter:description" content="100% browser-local CSV PII anonymizer with reversible AI reply re-identification.">
+  <meta name="twitter:image" content="https://anonymizecsv.pages.dev/og-image.png">
+
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://anonymizecsv.pages.dev/#website",
+        "name": "AnonymizeCSV",
+        "url": "https://anonymizecsv.pages.dev/",
+        "inLanguage": "en-US"
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://anonymizecsv.pages.dev/#org",
+        "name": "AnonymizeCSV",
+        "url": "https://anonymizecsv.pages.dev/",
+        "logo": "https://anonymizecsv.pages.dev/favicon.svg",
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "contactType": "customer support",
+          "email": "jeephan.123.com@gmail.com"
+        }
+      },
+      {
+        "@type": "WebApplication",
+        "name": "AnonymizeCSV",
+        "url": "https://anonymizecsv.pages.dev/",
+        "applicationCategory": "SecurityApplication",
+        "operatingSystem": "Any (Web Browser)",
+        "browserRequirements": "Requires HTML5 JavaScript",
+        "description": "Local-first CSV, TSV, and JSON PII anonymizer with US HIPAA Safe Harbor, EU/UK GDPR Art. 4(5), and Australia OAIC presets plus reversible AI output re-identification.",
+        "offers": [
+          { "@type": "Offer", "name": "Free Local Tier", "price": "0", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pro Monthly", "price": "15.00", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Pro Annual", "price": "119.00", "priceCurrency": "USD" },
+          { "@type": "Offer", "name": "Launch Pro Pass", "price": "29.00", "priceCurrency": "USD" }
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to Anonymize a CSV for ChatGPT and Restore the Reply Locally",
+        "totalTime": "PT2M",
+        "step": [
+          { "@type": "HowToStep", "position": 1, "name": "Load CSV, TSV, or JSON locally", "text": "Drop your file into the browser workbench. Parsing and detection execute inside browser memory with zero bytes uploaded." },
+          { "@type": "HowToStep", "position": 2, "name": "Choose a compliance preset and scrub", "text": "Select ChatGPT Safe, US HIPAA Safe Harbor, EU/UK GDPR Art. 4(5), or AU OAIC and adjust column rules such as Pseudonymize, Generalize, or Redact." },
+          { "@type": "HowToStep", "position": 3, "name": "Export and restore AI output locally", "text": "Download the scrubbed file plus your private Mapping Key JSON. After ChatGPT or Claude responds, paste the reply into Tab 3 to restore original values locally." }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Are my CSV or spreadsheet files uploaded to any server?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Parsing, PII detection, checksum validation, pseudonymization, ZIP creation, and AI reply re-identification run 100% locally in your browser memory. Only optional account metadata, saved schema rules, and zero-PII audit digests touch the backend." }
+          },
+          {
+            "@type": "Question",
+            "name": "How is pseudonymization different from redaction for AI analysis?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Redaction replaces every value with [REDACTED], which breaks grouping and cohort trends inside ChatGPT or Claude. Pseudonymization replaces recurring values with consistent reversible tokens like PERSON_001 so analysis stays accurate while raw identifiers stay private." }
+          },
+          {
+            "@type": "Question",
+            "name": "Does AnonymizeCSV check HIPAA 3-digit ZIP exceptions?",
+            "acceptedAnswer": { "@type": "Answer", "text": "Yes. The US HIPAA Safe Harbor preset generalizes standard 5-digit ZIP codes to 3-digit prefixes and maps the 17 HHS restricted low-population 3-digit prefixes (under 20,000 residents) to 00000, while capping ages above 89 to 90+ and dates to year only." }
+          },
+          {
+            "@type": "Question",
+            "name": "Which European and Australian identifiers are checksum-validated?",
+            "acceptedAnswer": { "@type": "Answer", "text": "The engine validates EU IBANs using ISO 13616 Mod-97, UK NHS numbers with Mod-11, UK National Insurance numbers, Australian TFNs with ATO Mod-11, Australian ABNs with ATO Mod-89, Australian Medicare numbers with Mod-10, and payment cards with Luhn." }
+          },
+          {
+            "@type": "Question",
+            "name": "Is pseudonymized data exempt from GDPR?",
+            "acceptedAnswer": { "@type": "Answer", "text": "No. Under GDPR Article 4(5), pseudonymized data remains personal data because a separate mapping key can re-identify individuals. It is recognized as a risk-mitigation safeguard under Article 32. Truly anonymized data falls outside GDPR scope." }
+          },
+          {
+            "@type": "Question",
+            "name": "How much does AnonymizeCSV cost?",
+            "acceptedAnswer": { "@type": "Answer", "text": "AnonymizeCSV is free with no login required for single files up to 2,000 rows, including all 4 compliance presets and local AI reply restoration. Pro is $15/month, $119/year, or a $29 one-time Launch Pass for unlimited rows, multi-file ZIP batches, and printable SHA-256 audit certificates." }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/">
+        <svg viewBox="0 0 64 64" width="28" height="28" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#0f172a"/><path d="M32 11L49 18V31C49 41.5 41.8 49.4 32 53C22.2 49.4 15 41.5 15 31V18L32 11Z" fill="#0b1220" stroke="#10b981" stroke-width="3.5" stroke-linejoin="round"/><line x1="22" y1="26" x2="42" y2="26" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/><line x1="22" y1="34" x2="36" y2="34" stroke="#10b981" stroke-width="3.5" stroke-linecap="round"/></svg>
+        <span>AnonymizeCSV</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="/" class="active" data-i18n="nav.workbench">Workbench</a>
+        <a href="/hipaa-safe-harbor-csv/">HIPAA</a>
+        <a href="/gdpr-pseudonymize-csv/">GDPR</a>
+        <a href="/australia-deidentify-csv/">AU OAIC</a>
+        <a href="/anonymize-data-for-chatgpt/">AI Guide</a>
+        <a href="/pricing/" data-i18n="nav.pricing">Pricing</a>
+        <a href="/account/" class="nav-account-link" data-i18n="nav.account">Account</a>
+      </nav>
+      <div class="header-controls">
+        <span class="badge-local" data-i18n="nav.localBadge">100% Local · 0 Bytes Uploaded</span>
+        <select class="locale-select" aria-label="Select region and preset">
+          <option value="en-US">EN · US (HIPAA)</option>
+          <option value="en-GB">EN · UK (GDPR)</option>
+          <option value="en-EU">EN · EU (GDPR)</option>
+          <option value="en-AU">EN · AU (OAIC)</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="container">
+    <section class="hero">
+      <span class="eyebrow" data-i18n="hero.eyebrow">US HIPAA · EU/UK GDPR · AU OAIC · ChatGPT &amp; Claude Safe</span>
+      <h1 data-i18n="hero.title">Anonymize CSV &amp; Spreadsheet PII Locally Before Using AI</h1>
+      <p class="hero-sub" data-i18n="hero.subtitle">Detect sensitive identifiers in your browser with checksum validation, pseudonymize across linked tables, and restore AI replies locally using a reversible mapping key. Your raw files never leave your device.</p>
+    </section>
+
+    <section class="intake-grid" aria-label="File intake and sample datasets">
+      <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop CSV, TSV, or JSON files here or press Enter to choose files">
+        <div class="dropzone-title" data-i18n="workbench.dropTitle">Drop CSV, TSV, or JSON files here</div>
+        <div class="dropzone-sub" data-i18n="workbench.dropSubtitle">Or click to browse · Paste CSV directly (Ctrl/Cmd+V) · Processed 100% in browser RAM</div>
+        <input id="file-input" type="file" accept=".csv,.tsv,.txt,.json" multiple hidden>
+      </div>
+
+      <div class="demo-box">
+        <div class="demo-label" data-i18n="workbench.loadDemoLabel">Try an instant synthetic dataset:</div>
+        <div class="demo-buttons">
+          <button type="button" class="btn btn-sm" data-load-demo="hipaa">US HIPAA Clinic</button>
+          <button type="button" class="btn btn-sm" data-load-demo="gdpr">EU/UK GDPR SaaS</button>
+          <button type="button" class="btn btn-sm" data-load-demo="au">AU OAIC Payroll</button>
+          <button type="button" class="btn btn-sm" data-load-demo="multifile">Multi-File Linked</button>
+        </div>
+        <p style="margin:2px 0 0;font-size:0.78rem;color:var(--muted)">All demo datasets use 100% fictional records with real checksum formats (IBAN Mod-97, TFN Mod-11, ABN Mod-89, HIPAA ZIP3).</p>
+      </div>
+    </section>
+
+    <section class="stats-strip" aria-label="Live processing metrics">
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="workbench.rowsProcessed">Rows Processed</div>
+        <div id="stat-rows" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="workbench.piiProtected">Cells Protected</div>
+        <div id="stat-protected" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Reversible Tokens</div>
+        <div id="stat-tokens" class="stat-val">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label" data-i18n="workbench.bytesUploaded">Raw Data Uploaded</div>
+        <div id="stat-uploaded" class="stat-val is-ok">0 B</div>
+      </div>
+    </section>
+
+    <section id="workbench-studio" class="card" aria-label="Anonymization workbench">
+      <div class="tabs" role="tablist" aria-label="Workbench steps">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="configure" data-i18n="workbench.tabConfigure">1. Detect &amp; Configure</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="preview" data-i18n="workbench.tabPreview">2. Scrubbed Preview &amp; Export</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="reidentify" data-i18n="workbench.tabReidentify">3. Re-Identify AI Reply</button>
+      </div>
+
+      <div id="row-limit-banner" class="banner banner-warn" hidden>
+        Free plan processes the first <strong>2,000 rows</strong> per file. <a href="/pricing/">Upgrade to Pro</a> for unlimited rows, multi-file ZIP batches, and printable audit certificates.
+      </div>
+
+      <div id="file-queue" class="file-queue" hidden></div>
+
+      <!-- Tab 1: Configure -->
+      <div class="tab-panel" data-panel="configure" role="tabpanel">
+        <div class="toolbar">
+          <div class="pill-group">
+            <span style="font-size:0.82rem;color:var(--muted);font-weight:600" data-i18n="workbench.applyPreset">Compliance Preset:</span>
+            <button type="button" class="pill-btn is-active" data-preset="chatgpt" data-i18n="presets.chatgpt">ChatGPT / Claude Safe</button>
+            <button type="button" class="pill-btn" data-preset="hipaa" data-i18n="presets.hipaa">US HIPAA Safe Harbor</button>
+            <button type="button" class="pill-btn" data-preset="gdpr" data-i18n="presets.gdpr">EU/UK GDPR Art. 4(5)</button>
+            <button type="button" class="pill-btn" data-preset="au-oaic" data-i18n="presets.au-oaic">AU Privacy Act / OAIC</button>
+          </div>
+          <div class="pill-group">
+            <button type="button" id="btn-save-policy" class="btn btn-sm">Save Policy Template</button>
+          </div>
+        </div>
+
+        <div id="rules-empty" class="banner banner-info">
+          Drop a CSV/TSV/JSON file above or click any synthetic demo button to auto-detect PII columns and configure rules.
+        </div>
+
+        <div id="rules-table-wrap" class="table-wrap" hidden>
+          <table>
+            <thead>
+              <tr>
+                <th>Column</th>
+                <th>Detected Type</th>
+                <th>Hit Rate</th>
+                <th>Sample Values (Local Only)</th>
+                <th>Masking Action</th>
+              </tr>
+            </thead>
+            <tbody id="rules-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: Preview & Export -->
+      <div class="tab-panel" data-panel="preview" role="tabpanel" hidden>
+        <div class="export-bar">
+          <select id="output-format" class="locale-select" aria-label="Export file format">
+            <option value="csv">Format: CSV</option>
+            <option value="tsv">Format: TSV</option>
+            <option value="json">Format: JSON</option>
+          </select>
+          <button type="button" id="btn-export-file" class="btn btn-primary btn-sm">Download Scrubbed File</button>
+          <button type="button" id="btn-export-key" class="btn btn-sm">Download Mapping Key (.json)</button>
+          <button type="button" id="btn-copy-prompt" class="btn btn-sm">Copy Safe AI Prompt</button>
+          <button type="button" id="btn-export-audit-json" class="btn btn-sm">Audit JSON</button>
+          <button type="button" id="btn-export-audit-cert" class="btn btn-sm">Printable Audit Cert (Pro)</button>
+          <button type="button" id="btn-export-zip" class="btn btn-sm">Batch .ZIP (Pro)</button>
+        </div>
+
+        <div class="toolbar">
+          <span id="preview-count-note" style="font-size:0.84rem;color:var(--muted)">Load a dataset to preview before/after changes.</span>
+          <label style="font-size:0.85rem;color:var(--muted);display:inline-flex;align-items:center;gap:6px;cursor:pointer">
+            <input id="diff-toggle" type="checkbox" checked> Show original strikethrough diff
+          </label>
+        </div>
+
+        <div id="preview-empty" class="banner banner-info">No file loaded yet.</div>
+        <div id="preview-table-wrap" class="table-wrap" hidden>
+          <table>
+            <thead id="preview-thead"></thead>
+            <tbody id="preview-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: Re-Identify AI Reply -->
+      <div class="tab-panel" data-panel="reidentify" role="tabpanel" hidden>
+        <h2 style="margin:0 0 6px;font-size:1.15rem" data-i18n="reid.title">Restore Original Values in AI Replies (100% Local)</h2>
+        <p style="margin:0 0 14px;color:var(--muted);font-size:0.9rem" data-i18n="reid.subtitle">Paste any response from ChatGPT, Claude, or Gemini containing masked tokens like PERSON_001 or EMAIL_001@masked.invalid. Your Mapping Key stays strictly on this device.</p>
+
+        <div class="toolbar">
+          <label class="btn btn-sm" style="cursor:pointer">
+            Upload Mapping Key (.json)
+            <input id="reid-key-file" type="file" accept=".json" hidden>
+          </label>
+          <span style="font-size:0.82rem;color:var(--muted)">Active session key is loaded automatically after scrubbing.</span>
+        </div>
+
+        <div id="reid-status" class="banner" hidden></div>
+
+        <div class="split-2">
+          <div class="field">
+            <label for="reid-input">Masked AI Response Input</label>
+            <textarea id="reid-input" class="input" placeholder="Paste ChatGPT/Claude output containing PERSON_001, EMAIL_001@masked.invalid, etc."></textarea>
+          </div>
+          <div class="field">
+            <label for="reid-output">Restored Output (Local RAM Only)</label>
+            <textarea id="reid-output" class="input" readonly placeholder="Click Restore Locally to recover original names and IDs."></textarea>
+          </div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" id="btn-reidentify" class="btn btn-primary" data-i18n="reid.restoreBtn">Restore Locally</button>
+          <button type="button" id="btn-copy-reid" class="btn" data-i18n="reid.copyBtn">Copy Restored Output</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Quick Facts">
+      <h2>Quick Technical Facts</h2>
+      <div class="facts-grid">
+        <div class="card-flat"><strong style="color:var(--ok)">Zero Upload</strong><p style="margin:6px 0 0;font-size:0.86rem;color:var(--muted)">Parsing, masking, ZIP creation, and AI restoration run strictly inside browser RAM.</p></div>
+        <div class="card-flat"><strong style="color:var(--accent)">Checksum Validated</strong><p style="margin:6px 0 0;font-size:0.86rem;color:var(--muted)">IBAN Mod-97, AU TFN Mod-11, AU ABN Mod-89, Medicare Mod-10, UK NHS Mod-11, Luhn.</p></div>
+        <div class="card-flat"><strong style="color:var(--warn-text)">HIPAA 17 ZIP3s</strong><p style="margin:6px 0 0;font-size:0.86rem;color:var(--muted)">Maps the 17 restricted low-population 3-digit prefixes to <code>00000</code> and ages &gt;89 to <code>90+</code>.</p></div>
+        <div class="card-flat"><strong>Transparent Pricing</strong><p style="margin:6px 0 0;font-size:0.86rem;color:var(--muted)">Free up to 2,000 rows without login. Pro starts at $15/mo, $119/yr, or $29 launch pass.</p></div>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Objective comparison">
+      <h2>How AnonymizeCSV Compares</h2>
+      <p class="lead">Honest comparison based on public product documentation and standard data privacy workflows.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th>AnonymizeCSV</th>
+              <th>Generic Server Scrubbers</th>
+              <th>Enterprise DLP / Presidio</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Raw CSV leaves your device?</td><td class="cell-changed">No (0 bytes uploaded)</td><td>Often uploaded to cloud</td><td>Self-hosted or enterprise cloud</td></tr>
+            <tr><td>Local AI Reply Re-Identifier</td><td class="cell-changed">Built-in (longest-token-first)</td><td>Rarely included</td><td>Custom engineering required</td></tr>
+            <tr><td>US HIPAA / EU GDPR / AU OAIC Presets</td><td class="cell-changed">All 3 built-in + checksums</td><td>Usually US-only regex</td><td>Configurable via code/rules</td></tr>
+            <tr><td>Multi-File Cross-Table Salt</td><td class="cell-changed">Yes (Pro ZIP export)</td><td>Single-file only</td><td>Yes</td></tr>
+            <tr><td>Starting Cost</td><td class="cell-changed">$0 free / $15 mo / $29 pass</td><td>$5–$30/mo typical</td><td>$10k+/yr enterprise or dev setup</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Regional compliance guides">
+      <h2>Regional Compliance &amp; AI Workflow Guides</h2>
+      <div class="guide-grid">
+        <a class="guide-card" href="/hipaa-safe-harbor-csv/"><span class="tag tag-low">United States</span><h3>HIPAA Safe Harbor 18-Identifier CSV Guide</h3><p>Checklist for 45 CFR § 164.514(b), interactive 3-digit ZIP3 restriction checker, and Age 90+ capping.</p></a>
+        <a class="guide-card" href="/gdpr-pseudonymize-csv/"><span class="tag tag-low">Europe &amp; UK</span><h3>GDPR Art. 4(5) Pseudonymization for Spreadsheets</h3><p>IBAN Mod-97, UK NINO/NHS checks, and legal distinction between pseudonymization and anonymization.</p></a>
+        <a class="guide-card" href="/australia-deidentify-csv/"><span class="tag tag-low">Australia</span><h3>Privacy Act 1988 &amp; OAIC De-Identification Guide</h3><p>ATO TFN Mod-11, ABN Mod-89, Medicare Mod-10 rules paired with the OAIC Five Safes framework.</p></a>
+        <a class="guide-card" href="/anonymize-data-for-chatgpt/"><span class="tag tag-ok">AI Workflow</span><h3>How to Anonymize Data for ChatGPT &amp; Claude</h3><p>Step-by-step round-trip workflow with copyable token-preservation prompts and local reply restoration.</p></a>
+      </div>
+    </section>
+
+    <section class="section" aria-label="Frequently asked questions">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-list">
+        <details class="faq-item"><summary>Are my CSV or spreadsheet files uploaded to any server?</summary><p>No. Parsing, PII detection, checksum validation, pseudonymization, ZIP creation, and AI reply re-identification execute 100% in your browser memory. Only optional account metadata, saved policy rule schemas (never sample values), and zero-PII audit SHA-256 digests use our API.</p></details>
+        <details class="faq-item"><summary>How is pseudonymization different from redaction for AI analysis?</summary><p>Redaction replaces every value with <code>[REDACTED]</code>, preventing ChatGPT or Claude from grouping repeat customers or cohorts. Pseudonymization swaps values with consistent reversible tokens like <code>PERSON_001</code> so correlations remain intact while real identities stay hidden.</p></details>
+        <details class="faq-item"><summary>Does the US HIPAA preset check the 17 restricted 3-digit ZIP prefixes?</summary><p>Yes. Standard ZIP codes are truncated to <code>XXX00</code> while the 17 HHS low-population prefixes (population ≤ 20,000) become <code>00000</code>. Ages above 89 convert to <code>90+</code> and dates generalize to the year only.</p></details>
+        <details class="faq-item"><summary>Which European and Australian identifiers are validated mathematically?</summary><p>EU IBAN (ISO 13616 Mod-97), UK NHS (Mod-11), UK NINO pattern, EU/UK VAT patterns, AU TFN (ATO Mod-11), AU ABN (ATO Mod-89), AU Medicare (Mod-10), US SSN structure rules, and payment cards (Luhn).</p></details>
+        <details class="faq-item"><summary>Is pseudonymized data completely outside GDPR scope?</summary><p>No. Under GDPR Article 4(5), pseudonymized data remains personal data while a separate re-identification key exists, though it is explicitly recommended as a security safeguard under Article 32. Confirm your legal basis with qualified counsel.</p></details>
+        <details class="faq-item"><summary>How does AnonymizeCSV handle pricing and compliance disclaimers?</summary><p>Single-file scrubbing up to 2,000 rows is free with no login. Pro ($15/mo, $119/yr, or $29 one-time Launch Pass) unlocks unlimited rows, multi-file ZIP exports, printable audit certificates, and unlimited saved policies. This tool assists technical workflows and is not legal advice.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pro Upgrade Modal -->
+  <div id="pro-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="pro-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="pro-modal-title">Upgrade to AnonymizeCSV Pro</h3>
+        <button type="button" class="btn btn-sm" data-close-pro-modal aria-label="Close">✕</button>
+      </div>
+      <p id="pro-modal-desc" style="color:var(--muted);font-size:0.92rem;margin:0 0 16px"></p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a href="/pricing/" class="btn btn-primary">View Pricing &amp; Unlock Pro</a>
+        <button type="button" class="btn" data-close-pro-modal>Keep Using Free Tier</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Save Policy Modal -->
+  <div id="policy-modal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="policy-modal-title">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 id="policy-modal-title">Save Reusable Masking Policy</h3>
+        <button type="button" class="btn btn-sm" data-close-policy-modal aria-label="Close">✕</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.86rem;margin:0 0 12px">Only column names, detected types, and masking actions are saved. Sample values and raw rows are stripped before sending.</p>
+      <div id="policy-modal-err" class="banner banner-error" hidden></div>
+      <form id="policy-form">
+        <div class="field">
+          <label for="policy-name-input">Policy Name</label>
+          <input id="policy-name-input" class="input" type="text" required maxlength="80">
+        </div>
+        <div style="display:flex;gap:10px;justify-content:flex-end">
+          <button type="button" class="btn" data-close-policy-modal>Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Policy</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--text-strong)">AnonymizeCSV</strong> · Local-first PII anonymizer &amp; reversible AI re-identifier.<br>
+        <span>Technical workflow aid only — verify outputs before external sharing. Not legal advice.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/pricing/">Pricing</a>
+        <a href="/account/">Account</a>
+        <a href="/about/">About</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+        <a href="/refund/">Refunds</a>
+        <a href="/contact/">Contact</a>
+        <a href="/sitemap/">Sitemap</a>
+        <a href="/llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/config.js"></script>
+  <script src="/i18n.js"></script>
+  <script src="/i18n/en.js"></script>
+  <script src="/telemetry.js"></script>
+  <script src="/api-client.js"></script>
+  <script src="/engine.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

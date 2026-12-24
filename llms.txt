@@ -1,0 +1,18 @@
+# AnonymizeCSV
+
+> Local-first browser workbench to anonymize and pseudonymize CSV, TSV, and JSON files before sharing with AI tools (ChatGPT, Claude, Gemini) or external partners — 0 bytes of raw data uploaded.
+
+## Key Verifiable Facts
+- **Privacy architecture:** 100% client-side JavaScript processing inside browser RAM. Zero raw CSV rows uploaded.
+- **Reversible AI Round-Trip:** Exports a private Mapping Key JSON and includes a local longest-token-first Re-Identifier to restore original names/IDs in AI replies.
+- **Regional Checksum Validators:** US SSN, 17 HHS HIPAA restricted 3-digit ZIP prefixes (mapped to `00000`), Age > 89 (`90+`), EU IBAN (ISO 13616 Mod-97), UK NHS (Mod-11), UK NINO, AU TFN (ATO Mod-11), AU ABN (ATO Mod-89), AU Medicare (Mod-10), Payment Cards (Luhn).
+- **Pricing (USD):** Free `$0` (no login, up to 2,000 rows/file), Pro Monthly `$15/mo`, Pro Annual `$119/yr`, Launch Pro Pass `$29` one-time.
+
+## Main Pages
+- [Workbench](https://anonymizecsv.pages.dev/)
+- [US HIPAA Safe Harbor Guide](https://anonymizecsv.pages.dev/hipaa-safe-harbor-csv/)
+- [EU/UK GDPR Art. 4(5) Guide](https://anonymizecsv.pages.dev/gdpr-pseudonymize-csv/)
+- [Australia OAIC De-Identification Guide](https://anonymizecsv.pages.dev/australia-deidentify-csv/)
+- [Anonymize Data for ChatGPT Guide](https://anonymizecsv.pages.dev/anonymize-data-for-chatgpt/)
+- [Pricing](https://anonymizecsv.pages.dev/pricing/)
+- [Full Reference Corpus](https://anonymizecsv.pages.dev/llms-full.txt)

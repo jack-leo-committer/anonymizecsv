@@ -1,0 +1,51 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+Disallow: /checkout-sandbox/
+
+Sitemap: https://anonymizecsv.pages.dev/sitemap.xml
