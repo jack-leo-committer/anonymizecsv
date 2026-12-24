@@ -13,8 +13,8 @@ window.SITE_CONFIG = {
   ],
   freeRowLimit: 2000,
   freePolicyLimit: 2,
-  /* Cookie-free analytics placeholders (leave empty until configured) */
-  cfBeaconToken: "",
+  /* Cookie-free Cloudflare Web Analytics ($0 free, zero PII) */
+  cfBeaconToken: "8e39d05f36a34b6b9399d0a7fe082477",
   ga4MeasurementId: "",
   clarityProjectId: "",
   /* Serverless API endpoints (shared by Cloudflare Pages Functions & local dev-server.mjs) */
