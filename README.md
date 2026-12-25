@@ -1,5 +1,7 @@
 # AnonymizeCSV — Local-First CSV PII Anonymizer & Reversible AI Re-Identifier
 
+**Live App:** https://anonymizecsv.pages.dev
+
 Anonymize and pseudonymize CSV, TSV, and JSON files **100% locally in your browser** before sharing with ChatGPT, Claude, Gemini, or external partners. Zero bytes of raw data leave the user's device.
 
 ## Key Capabilities
